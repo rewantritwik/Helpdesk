@@ -273,17 +273,6 @@ ticket validation, and owner/comment authorization.
 - JWT signing is repeated in the register and login controllers; the shared
   utility only verifies tokens because the middleware uses `verifyToken`.
 
-## Screenshots
-
-Place submitted screenshots in `docs/screenshots/`.
-
-| Page             | Screenshot                                        |
-| ---------------- | ------------------------------------------------- |
-| Login            | TODO: add `docs/screenshots/login.png`            |
-| Ticket list      | TODO: add `docs/screenshots/ticket-list.png`      |
-| Ticket detail    | TODO: add `docs/screenshots/ticket-detail.png`    |
-| Admin assignment | TODO: add `docs/screenshots/admin-assignment.png` |
-
 ## AI Development Experience
 
 TODO: Add your AI development experience here.
