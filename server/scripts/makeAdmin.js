@@ -16,19 +16,26 @@ const main = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
     const existing = await User.findOne({ email });
+    let savedUser;
 
     if (existing) {
-      throw new Error(`A user with email ${email} already exists`);
+      existing.role = 'admin';
+      savedUser = await existing.save();
+    } else {
+      savedUser = await User.create({
+        name,
+        email,
+        password,
+        role: 'admin'
+      });
     }
 
-    await User.create({
-      name,
-      email,
-      password,
-      role: 'admin'
-    });
+    const verifiedUser = await User.findById(savedUser._id)
+      .select('email role');
 
-    console.log(`Admin created: ${email}`);
+    console.log(
+      `Email: ${verifiedUser.email}, Role: ${verifiedUser.role}`
+    );
   } finally {
     await mongoose.disconnect();
   }
